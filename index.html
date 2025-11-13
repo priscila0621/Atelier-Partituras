@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atelier de Partituras | Programa Zury</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="libs/vexflow.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <div class="hero__bar">
+          <p class="hero__eyebrow">Programa Zury</p>
+          <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false">
+            🌙 Tema oscuro
+          </button>
+        </div>
+        <h1>Atelier de Partituras</h1>
+        <p>
+          Diseña compases, añade notas y exporta tus ideas musicales en un entorno
+          tan amable como el resto de aplicaciones de Programa Zury.
+        </p>
+        <div class="hero__badges">
+          <span>🎼 Notas guiadas</span>
+          <span>🎨 Paleta Nexus</span>
+          <span>⚡️ Exporta en segundos</span>
+        </div>
+      </div>
+      <div class="hero__hint">
+        <strong>Consejo:</strong> selecciona duración, nota y luego presiona
+        <em>Agregar nota</em>. Puedes reorganizar compases en cualquier momento.
+      </div>
+    </header>
+
+    <section class="figures-bar">
+      <div class="figures-bar__inner">
+        <div class="figures-bar__text">
+          <p class="figures-bar__label">Figuras rápidas</p>
+          <p class="figures-bar__hint">
+            Selecciona una figura y luego usa “Agregar nota” para colocarla en tu compás.
+          </p>
+        </div>
+        <div class="figure-palette" id="figurePalette" role="group" aria-label="Figuras musicales">
+          <button type="button" data-duration="w" data-rest="false" class="active">
+            <span class="figure-icon" aria-hidden="true">𝅝</span>
+            <span>Redonda</span>
+          </button>
+          <button type="button" data-duration="h" data-rest="false">
+            <span class="figure-icon" aria-hidden="true">𝅗𝅥</span>
+            <span>Blanca</span>
+          </button>
+          <button type="button" data-duration="q" data-rest="false">
+            <span class="figure-icon" aria-hidden="true">♩</span>
+            <span>Negra</span>
+          </button>
+          <button type="button" data-duration="8" data-rest="false">
+            <span class="figure-icon" aria-hidden="true">♪</span>
+            <span>Corchea</span>
+          </button>
+          <button type="button" data-duration="16" data-rest="false">
+            <span class="figure-icon" aria-hidden="true">♬</span>
+            <span>Semicor.</span>
+          </button>
+          <button type="button" data-duration="32" data-rest="false">
+            <span class="figure-icon" aria-hidden="true">♮</span>
+            <span>Fusa</span>
+          </button>
+          <button type="button" data-duration="w" data-rest="true">
+            <span class="figure-icon" aria-hidden="true">𝄻</span>
+            <span>Silencio redonda</span>
+          </button>
+          <button type="button" data-duration="h" data-rest="true">
+            <span class="figure-icon" aria-hidden="true">𝄼</span>
+            <span>Silencio blanca</span>
+          </button>
+          <button type="button" data-duration="q" data-rest="true">
+            <span class="figure-icon" aria-hidden="true">𝄽</span>
+            <span>Silencio negra</span>
+          </button>
+          <button type="button" data-duration="8" data-rest="true">
+            <span class="figure-icon" aria-hidden="true">𝄾</span>
+            <span>Silencio corchea</span>
+          </button>
+          <button type="button" data-duration="16" data-rest="true">
+            <span class="figure-icon" aria-hidden="true">𝄿</span>
+            <span>Silencio semicor.</span>
+          </button>
+          <button type="button" data-duration="32" data-rest="true">
+            <span class="figure-icon" aria-hidden="true">𝅀</span>
+            <span>Silencio fusa</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <section class="panel controls">
+        <h2>Configuración viva</h2>
+        <div class="control-grid">
+          <label>
+            <span>Instrumento</span>
+            <select id="instrumentSelect">
+              <option value="piano" data-clef="treble">Piano suave</option>
+              <option value="violin" data-clef="treble">Violín lírico</option>
+              <option value="flauta" data-clef="treble">Flauta dulce</option>
+              <option value="cello" data-clef="bass">Cello cálido</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Clave</span>
+            <select id="clefSelect">
+              <option value="treble">Sol</option>
+              <option value="bass">Fa</option>
+              <option value="alto">Do en 3ª</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Tonalidad</span>
+            <select id="keySelect">
+              <option value="C">Do mayor</option>
+              <option value="G">Sol mayor</option>
+              <option value="D">Re mayor</option>
+              <option value="F">Fa mayor</option>
+              <option value="Bb">Si♭ mayor</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Compás</span>
+            <select id="timeSelect">
+              <option value="4/4">4/4 clásico</option>
+              <option value="3/4">3/4 vals</option>
+              <option value="6/8">6/8 ligero</option>
+              <option value="2/4">2/4 ágil</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="note-builder">
+          <div>
+            <h3>Nota activa</h3>
+            <div class="note-form">
+              <label>
+                <span>Nota</span>
+                <select id="pitchSelect">
+                  <option value="C">Do</option>
+                  <option value="D">Re</option>
+                  <option value="E">Mi</option>
+                  <option value="F">Fa</option>
+                  <option value="G">Sol</option>
+                  <option value="A">La</option>
+                  <option value="B">Si</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Alteración</span>
+                <select id="accidentalSelect">
+                  <option value="">Natural</option>
+                  <option value="#">Sostenido</option>
+                  <option value="b">Bemol</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Octava</span>
+                <input
+                  id="octaveInput"
+                  type="number"
+                  min="2"
+                  max="6"
+                  value="4"
+                />
+              </label>
+
+              <label class="checkbox-pill">
+                <input id="restToggle" type="checkbox" />
+                <span>Silencio</span>
+              </label>
+
+              <label class="checkbox-pill">
+                <input id="dotToggle" type="checkbox" />
+                <span>Con puntillo</span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="actions">
+          <button id="addNoteBtn" class="primary">Agregar nota</button>
+          <button id="duplicateMeasureBtn">Duplicar compás</button>
+          <button id="addMeasureBtn">Nuevo compás</button>
+          <button id="undoNoteBtn">Deshacer nota</button>
+          <button id="clearScoreBtn" class="ghost">Reiniciar todo</button>
+          <button id="playScoreBtn" class="primary subtle">Reproducir bosquejo</button>
+        </div>
+      </section>
+
+      <section class="panel score-panel">
+        <div class="score-panel__header">
+          <div>
+            <h2>Partitura en vivo</h2>
+            <p>Haz zoom con Ctrl + rueda para una revisión detallada.</p>
+          </div>
+          <button id="downloadBtn" class="primary subtle">Descargar SVG</button>
+        </div>
+        <div id="scoreWrapper">
+          <div id="scoreCanvas" aria-live="polite"></div>
+        </div>
+        <div class="legend">
+          <p>
+            Estado actual: <span id="scoreMeta"></span>
+          </p>
+        </div>
+      </section>
+
+      <section class="panel list-panel">
+        <h2>Guía rápida del arreglo</h2>
+        <ol id="measureList" class="measure-list"></ol>
+        <div class="empty-state" id="emptyState">
+          <p>
+            Comienza agregando una nota. Aquí verás un resumen claro de tus
+            compases para que no tengas que descifrar nada.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Creado con cariño para Zury · Paleta cálida heredada de tus otras
+        herramientas.
+      </p>
+    </footer>
+  </body>
+</html>
